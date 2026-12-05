@@ -1,0 +1,40 @@
+.square {
+    width: 200px;
+    height: 200px;
+    background-color: #3498db;
+    border: 5px solid #1a5276;
+    border-radius: 10px;
+    margin: 50px auto;
+    position: relative;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    transition: 0.3s;
+}
+
+.square:hover {
+    background-color: #e74c3c;
+    transform: scale(1.1);
+    border-color: #922b21;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+}
+
+.square::before {
+    content: "";
+    position: absolute;
+    width: 50px;
+    height: 50px;
+    background-color: white;
+    top: 20px;
+    left: 20px;
+    border-radius: 5px;
+}
+
+.square::after {
+    content: "";
+    position: absolute;
+    width: 50px;
+    height: 50px;
+    background-color: white;
+    bottom: 20px;
+    right: 20px;
+    border-radius: 5px;
+}

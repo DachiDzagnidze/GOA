@@ -1,0 +1,12 @@
+[
+  {
+    "id": 1,
+    "task": "Learn JavaScript",
+    "completed": false
+  },
+  {
+    "id": 2,
+    "task": "Build a Todo App",
+    "completed": false
+  }
+]

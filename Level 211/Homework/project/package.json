@@ -1,0 +1,12 @@
+{
+  "name": "level-211-homework",
+  "version": "1.0.0",
+  "description": "Node.js Modularization Practice - Level 211",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js"
+  },
+  "keywords": ["nodejs", "modularization"],
+  "author": "",
+  "license": "ISC"
+}

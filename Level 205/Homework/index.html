@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo App</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f4f7f6; display: flex; justify-content: center; padding-top: 50px; }
+        .container { background: white; padding: 25px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); width: 450px; }
+        h2 { text-align: center; color: #333; margin-top: 0; }
+        .input-group { display: flex; margin-bottom: 20px; }
+        input[type="text"] { flex: 1; padding: 10px; border: 1px solid #ddd; border-radius: 4px 0 0 4px; outline: none; }
+        button { padding: 10px 15px; border: none; background: #28a745; color: white; cursor: pointer; border-radius: 0 4px 4px 0; font-weight: bold;}
+        button:hover { background: #218838; }
+        ul { list-style: none; padding: 0; margin: 0; }
+        li { background: #fdfdfd; border: 1px solid #eee; padding: 12px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; border-radius: 4px; }
+        .delete-btn { background: #dc3545; border-radius: 4px; font-size: 12px; padding: 6px 12px; }
+        .delete-btn:hover { background: #c82333; }
+        .todo-id { font-size: 11px; color: #999; margin-left: 10px; font-weight: normal;}
+        .task-text { font-weight: 500; color: #444; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>✨ Mini Todo App</h2>
+        <div class="input-group">
+            <input type="text" id="taskInput" placeholder="Add a new task...">
+            <button onclick="addTodo()">Add Task</button>
+        </div>
+        <ul id="todoList"></ul>
+    </div>
+
+    <script>
+        const API_URL = '/todos';
+
+        async function fetchTodos() {
+            const res = await fetch(API_URL);
+            const todos = await res.json();
+            renderTodos(todos);
+        }
+
+        function renderTodos(todos) {
+            const list = document.getElementById('todoList');
+            list.innerHTML = '';
+            todos.forEach(todo => {
+                const li = document.createElement('li');
+                li.innerHTML = `
+                    <div>
+                        <span class="task-text">${todo.task}</span>
+                        <span class="todo-id">(ID: ${todo.id})</span>
+                    </div>
+                    <button class="delete-btn" onclick="deleteTodo('${todo.id}')">Delete</button>
+                `;
+                list.appendChild(li);
+            });
+        }
+
+        async function addTodo() {
+            const input = document.getElementById('taskInput');
+            const task = input.value.trim();
+            if (!task) return;
+
+            await fetch(API_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ task: task })
+            });
+
+            input.value = '';
+            fetchTodos();
+        }
+
+        async function deleteTodo(id) {
+            await fetch(`${API_URL}/${id}`, { method: 'DELETE' });
+            fetchTodos();
+        }
+
+        fetchTodos();
+    </script>
+</body>
+</html>
