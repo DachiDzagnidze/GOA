@@ -1,0 +1,45 @@
+﻿<div></div>
+<style>
+  body {
+    margin: 0;
+    background: #BADE37;
+  }
+  div {
+    position: fixed;
+    top: 90px;
+    left: 140px;
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    border: 18px solid #333333;
+    box-sizing: border-box;
+    background:
+      linear-gradient(#BADE37, #BADE37) center/100% 14px no-repeat,
+      linear-gradient(#BADE37, #BADE37) center/14px 100% no-repeat;
+  }
+  div::before {
+    content: "";
+    position: absolute;
+    inset: -18px;
+    border-radius: 50%;
+    background: conic-gradient(
+      transparent 0 45deg,
+      #BADE37 45deg 135deg,
+      transparent 135deg 225deg,
+      #BADE37 225deg 315deg,
+      transparent 315deg 360deg
+    );
+    -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 18px), #000 calc(100% - 17px));
+            mask: radial-gradient(farthest-side, transparent calc(100% - 18px), #000 calc(100% - 17px));
+  }
+  div::after {
+    content: "";
+    position: absolute;
+    top: 34px;
+    left: 52px;
+    width: 34px;
+    height: 16px;
+    background: #333333;
+    box-shadow: -22px 0 #333333;
+  }
+</style>

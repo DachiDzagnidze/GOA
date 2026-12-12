@@ -1,0 +1,39 @@
+﻿<div></div>
+<style>
+  body {
+    margin: 0;
+    background: #485993;
+  }
+  div {
+    position: fixed;
+    top: 50px;
+    left: 100px;
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    background: #FFA173;
+    overflow: hidden;
+  }
+  div::before {
+    content: "";
+    position: absolute;
+    top: 62px;
+    left: 42px;
+    width: 116px;
+    height: 76px;
+    border: 8px solid #485993;
+    box-sizing: border-box;
+    background: #FFA173;
+  }
+  div::after {
+    content: "";
+    position: absolute;
+    top: 46px;
+    left: 56px;
+    width: 62px;
+    height: 62px;
+    border-left: 8px solid #485993;
+    border-bottom: 8px solid #485993;
+    transform: rotate(-45deg) skew(10deg, 10deg);
+  }
+</style>

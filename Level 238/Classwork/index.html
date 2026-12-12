@@ -1,0 +1,60 @@
+﻿
+<div class="outer"></div>
+<div class="frame">
+  <div class="inner"></div>
+</div>
+<div class="left"></div>
+<div class="right"></div>
+<div class="dot a"></div>
+<div class="dot b"></div>
+
+<style>
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    background: #5065ab;
+  }
+
+  .outer, .left, .right, .dot {
+    background: #cbcdb7;
+    border-radius: 20px;
+    position: absolute;
+  }
+
+  .left, .right {
+    width: 20px;
+    height: 160px;
+    top: 70px;
+  }
+
+  .left { left: 20px; }
+  .right { right: 20px; }
+
+  .frame {
+    position: absolute;
+    left: 60px;
+    top: 100px;
+    width: 280px;
+    height: 100px;
+    border: 20px solid #cbcdb7;
+    border-radius: 10px;
+  }
+
+  .inner {
+    width: 100%;
+    height: 100%;
+    background: #5065ab;
+  }
+
+  .dot {
+    width: 20px;
+    height: 40px;
+    top: 130px;
+  }
+
+  .a { left: 100px; }
+  .b { right: 100px; }
+</style>

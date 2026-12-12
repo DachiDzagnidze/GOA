@@ -1,0 +1,37 @@
+﻿<div></div>
+<style>
+  body {
+    margin: 0;
+    background: #173C46;
+  }
+  div {
+    position: fixed;
+    top: 110px;
+    left: 95px;
+    width: 210px;
+    height: 130px;
+    border-radius: 50%;
+    background: #E0E7A2;
+  }
+  div::before {
+    content: "";
+    position: fixed;
+    top: 20px;
+    left: 30px;
+    width: 340px;
+    height: 280px;
+    border-top: 24px solid #A27848;
+    border-left: 24px solid #A27848;
+    box-sizing: border-box;
+    pointer-events: none;
+  }
+  div::after {
+    content: "";
+    position: fixed;
+    top: 40px;
+    left: 188px;
+    width: 24px;
+    height: 80px;
+    background: #A27848;
+  }
+</style>

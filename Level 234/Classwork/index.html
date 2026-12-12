@@ -1,0 +1,28 @@
+﻿<div></div>
+<style>
+  body {
+    margin: 0;
+    background: #E98F68;
+  }
+  div {
+    position: fixed;
+    top: 80px;
+    left: 165px;
+    width: 70px;
+    height: 140px;
+    background: #884646;
+  }
+  div::before, div::after {
+    content: "";
+    position: absolute;
+    top: -10px;
+    left: -35px;
+    width: 140px;
+    height: 160px;
+    border: 18px solid #FFFFFF;
+    border-radius: 50%;
+    box-sizing: border-box;
+    -webkit-mask: linear-gradient(90deg, #000 0 36px, transparent 36px calc(100% - 36px), #000 calc(100% - 36px) 100%);
+            mask: linear-gradient(90deg, #000 0 36px, transparent 36px calc(100% - 36px), #000 calc(100% - 36px) 100%);
+  }
+</style>

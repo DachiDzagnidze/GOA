@@ -1,0 +1,30 @@
+﻿<div></div>
+<style>
+  body {
+    margin: 0;
+    background: #FFFFFF;
+  }
+  div {
+    position: fixed;
+    top: 85px;
+    left: 135px;
+    width: 130px;
+    height: 130px;
+    background: #394257;
+    box-shadow:
+      0 -40px 0 -45px #D9BB61,
+      0 40px 0 -45px #D9BB61,
+      -40px 0 0 -45px #D9BB61,
+      40px 0 0 -45px #D9BB61;
+  }
+  div::before, div::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: #394257;
+    border-radius: 35px;
+  }
+  div::after {
+    transform: rotate(45deg);
+  }
+</style>

@@ -1,0 +1,39 @@
+﻿<div></div>
+<style>
+  body {
+    margin: 0;
+    background: #F1D36F;
+  }
+  div {
+    position: fixed;
+    top: 95px;
+    left: 120px;
+    width: 160px;
+    height: 110px;
+    background: #333333;
+    border-radius: 14px;
+    box-shadow: inset 0 0 0 14px #F1D36F;
+  }
+  div::before {
+    content: "";
+    position: absolute;
+    top: -16px;
+    left: 36px;
+    width: 44px;
+    height: 16px;
+    background: #333333;
+    border-radius: 6px 6px 0 0;
+    box-shadow: 44px 16px 0 12px #333333;
+  }
+  div::after {
+    content: "";
+    position: absolute;
+    top: 23px;
+    left: 48px;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 10px solid #333333;
+    background: #F1D36F;
+  }
+</style>
