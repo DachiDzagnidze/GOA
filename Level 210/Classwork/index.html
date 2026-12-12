@@ -1,0 +1,33 @@
+<div></div>
+<style>
+  body {
+    margin: 0;
+    background: #E03C72;
+  }
+  div {
+    position: fixed;
+    top: 60px;
+    left: 160px;
+    width: 100px;
+    height: 140px;
+    background: #EFE899;
+    box-shadow:
+      -20px 80px #EFE899,
+      -20px 100px #EFE899,
+      0 140px #EFE899,
+      100px 100px #EFE899,
+      100px 120px #EFE899,
+      120px 120px #EFE899,
+      inset 20px 20px #E03C72,
+      inset -40px 20px #E03C72;
+  }
+  div::after {
+    content: "";
+    position: absolute;
+    top: 20px;
+    left: 60px;
+    width: 20px;
+    height: 40px;
+    background: #E03C72;
+  }
+</style>
